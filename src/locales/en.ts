@@ -90,6 +90,9 @@ const en = {
   'setting.convertOnPaste.name': 'Convert on paste',
   'setting.convertOnPaste.desc':
     'Turn cells copied from a spreadsheet into a table when you paste them normally. When this is off, use the "Paste as table" command instead.',
+  'setting.keepFormatting.name': 'Keep formatting',
+  'setting.keepFormatting.desc':
+    'Keep bold, italic, code, strikethrough and links from copied cells, such as from a spreadsheet or a web table. When this is off, only the text is pasted.',
   'setting.firstRowIsHeader.name': 'First row is the header',
   'setting.firstRowIsHeader.desc': 'Use the first copied row as the table header. When this is off, the header row is left empty.',
   'setting.alignNumbers.name': 'Right-align numbers',
