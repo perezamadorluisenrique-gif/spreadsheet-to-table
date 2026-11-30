@@ -86,6 +86,9 @@ const ko: Messages = {
   'setting.convertOnPaste.name': '붙여넣을 때 변환',
   'setting.convertOnPaste.desc':
     '스프레드시트에서 복사한 셀을 일반 붙여넣기로 붙여넣을 때 표로 바꿉니다. 끄면 대신 "표로 붙여넣기" 명령을 사용하세요.',
+  'setting.keepFormatting.name': '서식 유지',
+  'setting.keepFormatting.desc':
+    '복사한 셀의 굵게, 기울임, 코드, 취소선, 링크를 유지합니다(Excel, Google 스프레드시트, 웹 표). 끄면 텍스트만 붙여넣습니다.',
   'setting.firstRowIsHeader.name': '첫 행을 머리글로 사용',
   'setting.firstRowIsHeader.desc': '복사한 첫 행을 표의 머리글로 사용합니다. 끄면 머리글 행은 비어 있게 됩니다.',
   'setting.alignNumbers.name': '숫자 오른쪽 정렬',

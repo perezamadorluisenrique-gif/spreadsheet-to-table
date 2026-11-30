@@ -85,6 +85,9 @@ const zh: Messages = {
   // Settings
   'setting.convertOnPaste.name': '粘贴时转换',
   'setting.convertOnPaste.desc': '正常粘贴从电子表格复制的单元格时，将其转换为表格。关闭后，请改用“粘贴为表格”命令。',
+  'setting.keepFormatting.name': '保留格式',
+  'setting.keepFormatting.desc':
+    '保留复制单元格中的粗体、斜体、代码、删除线和链接(Excel、Google Sheets、网页表格)。关闭后只粘贴文字。',
   'setting.firstRowIsHeader.name': '第一行为表头',
   'setting.firstRowIsHeader.desc': '将复制的第一行用作表头。关闭后，表头行留空。',
   'setting.alignNumbers.name': '数字右对齐',

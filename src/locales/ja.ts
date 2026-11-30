@@ -86,6 +86,9 @@ const ja: Messages = {
   'setting.convertOnPaste.name': '貼り付け時に変換',
   'setting.convertOnPaste.desc':
     'スプレッドシートからコピーしたセルを通常の貼り付けでテーブルに変換します。オフの場合は、代わりに「テーブルとして貼り付け」コマンドを使います。',
+  'setting.keepFormatting.name': '書式を保持',
+  'setting.keepFormatting.desc':
+    'コピーしたセルの太字、斜体、コード、取り消し線、リンクを保持します(Excel、Google スプレッドシート、Web の表)。オフにするとテキストだけを貼り付けます。',
   'setting.firstRowIsHeader.name': '最初の行をヘッダーにする',
   'setting.firstRowIsHeader.desc': 'コピーした最初の行をテーブルのヘッダーにします。オフの場合、ヘッダー行は空になります。',
   'setting.alignNumbers.name': '数値を右揃え',

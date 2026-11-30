@@ -86,6 +86,9 @@ const es: Messages = {
   'setting.convertOnPaste.name': 'Convertir al pegar',
   'setting.convertOnPaste.desc':
     'Convierte en tabla las celdas copiadas de una hoja de cálculo cuando las pegas de forma normal. Si está desactivado, usa el comando "Pegar como tabla".',
+  'setting.keepFormatting.name': 'Conservar el formato',
+  'setting.keepFormatting.desc':
+    'Conserva negrita, cursiva, código, tachado y enlaces de las celdas copiadas (Excel, Google Sheets, tablas web). Si está desactivado, solo se pega el texto.',
   'setting.firstRowIsHeader.name': 'La primera fila es el encabezado',
   'setting.firstRowIsHeader.desc': 'Usa la primera fila copiada como encabezado de la tabla. Si está desactivado, la fila del encabezado queda vacía.',
   'setting.alignNumbers.name': 'Alinear los números a la derecha',

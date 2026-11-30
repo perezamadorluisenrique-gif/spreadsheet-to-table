@@ -36,6 +36,7 @@ into the body. Text that only has tabs between the cells, from a terminal, a
 CSV file or a chat window, is not converted at all. Spreadsheet to Table
 handles both, and:
 
+- keeps **bold**, *italic*, `code`, ~~strikethrough~~ and links from the copied cells (Excel, Google Sheets, web tables), not just their text;
 - escapes a `|` inside a cell, which would otherwise split it in two;
 - keeps a line break inside a cell as `<br>`, instead of breaking the row;
 - right-aligns columns of numbers — `1,234.50`, `12%`, `$40`, `(7)` — and lines
@@ -91,6 +92,7 @@ A converted paste is one edit, so a single **undo** takes the table out again.
 |---|---|---|
 | Convert on paste | On | Off leaves ordinary pastes to Obsidian; use **Paste as table** instead. |
 | First row is the header | On | Off leaves the header row empty, as Obsidian does. |
+| Keep formatting | On | Keeps bold, italic, code, strikethrough and links of copied cells. Off pastes plain text only. |
 | Right-align numbers | On | A column is right-aligned when every cell below the header is a number. |
 | Line up columns | On | Off writes compact tables with no padding. |
 | Default column alignment | None | Alignment of columns that are not numbers when text is converted. Number columns still follow *Right-align numbers*. |

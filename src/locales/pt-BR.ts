@@ -86,6 +86,9 @@ const ptBR: Messages = {
   'setting.convertOnPaste.name': 'Converter ao colar',
   'setting.convertOnPaste.desc':
     'Transforma em tabela as células copiadas de uma planilha quando você as cola normalmente. Com isto desativado, use o comando "Colar como tabela".',
+  'setting.keepFormatting.name': 'Manter a formatação',
+  'setting.keepFormatting.desc':
+    'Mantém negrito, itálico, código, tachado e links das células copiadas (Excel, Google Sheets, tabelas da web). Desativado, só o texto é colado.',
   'setting.firstRowIsHeader.name': 'A primeira linha é o cabeçalho',
   'setting.firstRowIsHeader.desc': 'Usa a primeira linha copiada como cabeçalho da tabela. Com isto desativado, a linha do cabeçalho fica vazia.',
   'setting.alignNumbers.name': 'Alinhar números à direita',

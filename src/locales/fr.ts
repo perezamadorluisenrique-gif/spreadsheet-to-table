@@ -86,6 +86,9 @@ const fr: Messages = {
   'setting.convertOnPaste.name': 'Convertir au collage',
   'setting.convertOnPaste.desc':
     'Transforme en tableau les cellules copiées depuis un tableur quand vous les collez normalement. Si cette option est désactivée, utilisez la commande « Coller en tableau ».',
+  'setting.keepFormatting.name': 'Conserver la mise en forme',
+  'setting.keepFormatting.desc':
+    'Conserve le gras, l\'italique, le code, le barré et les liens des cellules copiées (Excel, Google Sheets, tableaux web). Désactivé, seul le texte est collé.',
   'setting.firstRowIsHeader.name': 'La première ligne est l’en-tête',
   'setting.firstRowIsHeader.desc': 'Utilise la première ligne copiée comme en-tête du tableau. Si cette option est désactivée, la ligne d’en-tête reste vide.',
   'setting.alignNumbers.name': 'Aligner les nombres à droite',

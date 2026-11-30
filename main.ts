@@ -4,6 +4,7 @@ import type { SettingDefinitionItem } from 'obsidian';
 import { readAnyDelimited, readDelimitedFile, spreadsheetRows, toCsv, toTsv } from './src/delimited.ts';
 import type { Rows } from './src/delimited.ts';
 import { tableToHtml, tableToPlainRows } from './src/html.ts';
+import { withFormatting } from './src/htmlcells.ts';
 import { jsonToRows } from './src/json.ts';
 import {
   DEFAULT_TABLE_OPTIONS,
@@ -89,9 +90,11 @@ const TABLE_ACTIONS: TableAction[] = [
 interface SpreadsheetToTableSettings extends TableOptions {
   /** Turn copied cells into a table on an ordinary paste. */
   convertOnPaste: boolean;
+  /** Keep bold, italic, code, strikethrough and links of copied cells. */
+  keepFormatting: boolean;
 }
 
-const DEFAULT_SETTINGS: SpreadsheetToTableSettings = { convertOnPaste: true, ...DEFAULT_TABLE_OPTIONS };
+const DEFAULT_SETTINGS: SpreadsheetToTableSettings = { convertOnPaste: true, keepFormatting: true, ...DEFAULT_TABLE_OPTIONS };
 
 export default class SpreadsheetToTablePlugin extends Plugin {
   settings: SpreadsheetToTableSettings = { ...DEFAULT_SETTINGS };
@@ -457,8 +460,9 @@ export default class SpreadsheetToTablePlugin extends Plugin {
       return;
     }
     if (editor.listSelections().length !== 1) return;
-    const rows = spreadsheetRows(evt.clipboardData?.getData('text/plain') ?? '');
-    if (!rows || !this.canPlaceTable(editor)) return;
+    const plain = spreadsheetRows(evt.clipboardData?.getData('text/plain') ?? '');
+    if (!plain || !this.canPlaceTable(editor)) return;
+    const rows = this.settings.keepFormatting ? withFormatting(plain, evt.clipboardData?.getData('text/html')) : plain;
 
     evt.preventDefault();
     this.insertTable(editor, rows);
@@ -478,19 +482,19 @@ export default class SpreadsheetToTablePlugin extends Plugin {
       // paste the user makes themselves always works, so ask for one.
     }
     if (text === '') {
-      new PasteBox(this.app, (pasted) => this.insertDelimited(editor, pasted, 'pasted')).open();
+      new PasteBox(this.app, (pasted, pastedHtml) => this.insertDelimited(editor, pasted, 'pasted', pastedHtml)).open();
       return;
     }
     this.insertDelimited(editor, text, 'clipboard');
   }
 
-  private insertDelimited(editor: Editor, text: string, source: 'pasted' | 'clipboard'): void {
+  private insertDelimited(editor: Editor, text: string, source: 'pasted' | 'clipboard', html = ''): void {
     const read = readAnyDelimited(text);
     if (!read) {
       new Notice(source === 'pasted' ? t('notice.pastedEmpty') : t('notice.clipboardEmpty'));
       return;
     }
-    this.insertTable(editor, read.rows);
+    this.insertTable(editor, this.settings.keepFormatting ? withFormatting(read.rows, html) : read.rows);
   }
 
   private convertSelection(editor: Editor): void {
@@ -567,7 +571,7 @@ export default class SpreadsheetToTablePlugin extends Plugin {
  * is made into a table as soon as it arrives.
  */
 class PasteBox extends Modal {
-  constructor(app: App, private readonly onText: (text: string) => void) {
+  constructor(app: App, private readonly onText: (text: string, html: string) => void) {
     super(app);
   }
 
@@ -582,20 +586,20 @@ class PasteBox extends Modal {
       const text = evt.clipboardData?.getData('text/plain') ?? '';
       if (text === '') return;
       evt.preventDefault();
-      this.finish(text);
+      this.finish(text, evt.clipboardData?.getData('text/html') ?? '');
     });
     new Setting(this.contentEl).addButton((button) =>
       button
         .setButtonText(t('modal.paste.submit'))
         .setCta()
-        .onClick(() => this.finish(box.value)),
+        .onClick(() => this.finish(box.value, '')),
     );
     box.focus();
   }
 
-  private finish(text: string): void {
+  private finish(text: string, html: string): void {
     this.close();
-    this.onText(text);
+    this.onText(text, html);
   }
 
   onClose(): void {
@@ -688,6 +692,7 @@ interface SettingRow {
  */
 const SETTINGS: SettingRow[] = [
   { key: 'convertOnPaste', name: t('setting.convertOnPaste.name'), desc: t('setting.convertOnPaste.desc') },
+  { key: 'keepFormatting', name: t('setting.keepFormatting.name'), desc: t('setting.keepFormatting.desc') },
   { key: 'firstRowIsHeader', name: t('setting.firstRowIsHeader.name'), desc: t('setting.firstRowIsHeader.desc') },
   { key: 'alignNumbers', name: t('setting.alignNumbers.name'), desc: t('setting.alignNumbers.desc') },
   { key: 'padColumns', name: t('setting.padColumns.name'), desc: t('setting.padColumns.desc') },

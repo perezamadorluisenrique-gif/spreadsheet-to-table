@@ -86,6 +86,9 @@ const de: Messages = {
   'setting.convertOnPaste.name': 'Beim Einfügen umwandeln',
   'setting.convertOnPaste.desc':
     'Wandelt aus einer Tabellenkalkulation kopierte Zellen beim normalen Einfügen in eine Tabelle um. Ist dies aus, nutze stattdessen den Befehl „Als Tabelle einfügen“.',
+  'setting.keepFormatting.name': 'Formatierung beibehalten',
+  'setting.keepFormatting.desc':
+    'Behält Fett, Kursiv, Code, Durchgestrichen und Links der kopierten Zellen bei (Excel, Google Sheets, Webtabellen). Ist die Option aus, wird nur der Text eingefügt.',
   'setting.firstRowIsHeader.name': 'Erste Zeile ist die Kopfzeile',
   'setting.firstRowIsHeader.desc': 'Verwendet die erste kopierte Zeile als Kopfzeile der Tabelle. Ist dies aus, bleibt die Kopfzeile leer.',
   'setting.alignNumbers.name': 'Zahlen rechtsbündig ausrichten',
