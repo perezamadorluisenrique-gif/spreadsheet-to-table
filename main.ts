@@ -474,18 +474,8 @@ export default class SpreadsheetToTablePlugin extends Plugin {
    */
   private async pasteAsTable(editor: Editor): Promise<void> {
     let text = '';
-    let html = '';
     try {
-      // Reading the items also gives the HTML, which carries bold and links.
-      // Where that is refused, the plain text alone still works.
-      try {
-        for (const item of await navigator.clipboard.read()) {
-          if (item.types.includes('text/html')) html = await (await item.getType('text/html')).text();
-          if (item.types.includes('text/plain')) text = await (await item.getType('text/plain')).text();
-        }
-      } catch {
-        text = await navigator.clipboard.readText();
-      }
+      text = await navigator.clipboard.readText();
     } catch {
       // Phones and tablets often refuse a plugin the clipboard, or only
       // allow it after a tap the command palette has already used up. A
@@ -495,7 +485,7 @@ export default class SpreadsheetToTablePlugin extends Plugin {
       new PasteBox(this.app, (pasted, pastedHtml) => this.insertDelimited(editor, pasted, 'pasted', pastedHtml)).open();
       return;
     }
-    this.insertDelimited(editor, text, 'clipboard', html);
+    this.insertDelimited(editor, text, 'clipboard');
   }
 
   private insertDelimited(editor: Editor, text: string, source: 'pasted' | 'clipboard', html = ''): void {
