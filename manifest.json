@@ -1,9 +1,9 @@
 {
   "id": "spreadsheet-to-table",
   "name": "Spreadsheet to Table",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "minAppVersion": "0.16.2",
-  "description": "Table tools for Markdown notes: paste cells from Excel or Google Sheets with a real header row, add, move and delete rows and columns, sort, align, and copy a table as rich text, CSV or for a spreadsheet.",
+  "description": "Copy cells in Excel or Google Sheets, press Ctrl+V, and get a real table with your first row as its header. Then sort it, add rows and columns, or copy it back out to a spreadsheet, a Word document or a CSV file.",
   "author": "Siulved54",
   "authorUrl": "https://github.com/perezamadorluisenrique-gif",
   "isDesktopOnly": false

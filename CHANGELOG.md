@@ -4,6 +4,10 @@ The release workflow uses the section named after the version being released
 as the release description, so every version needs one. `npm version <x.y.z>`
 renames the `Unreleased` heading below to that version.
 
+## 0.6.1
+
+- Settings: a last row in the list of other plugins opens my shop. This plugin stays free and has no paid version.
+
 ## 0.6.0
 
 - Pasting cells from Excel, Google Sheets, Numbers or a web table now keeps bold, italic, code, strikethrough and links (new setting "Keep formatting", on by default). It only applies when the copied table has the same rows, columns and words as the plain text; otherwise the paste is exactly what it was before.

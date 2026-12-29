@@ -6,3 +6,6 @@ export const PICKS: readonly MorePick[] = [
 	{ id: "line-editing-commands", name: "Line Editing Commands", desc: "Duplicate, join, sort and reverse lines." },
 	{ id: "url-cards", name: "URL Cards", desc: "Show web addresses as cards." },
 ];
+
+/** The page of the last row of the settings block (Pro page or shop), or null for none. */
+export const PRO_PAGE: string | null = 'https://plugins.bolsterfy.com/obsidian-plugins?ref=more-spreadsheet-to-table';
